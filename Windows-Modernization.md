@@ -1,0 +1,37 @@
+# Windows modernization
+
+The Windows x64 port uses the historical release 031 as its reference. The work is on [modernize/perl-build-profiles](https://github.com/oodler577/Citrus-Perl-2/tree/modernize/perl-build-profiles). The branch builds Perl from upstream source with MinGW-w64 UCRT. It then builds the recovered Citrus launcher templates, wxPerl and SQLite against the newly installed interpreter.
+
+## Build with a selected Perl
+
+Install 64-bit PowerShell 7, Git and 7-Zip. Windows `curl.exe` and `tar.exe` fetch and unpack the sources. Run the script from the repository checkout. The build root needs a local Windows path without spaces because it is passed to the upstream makefile. Use a fresh directory for a retry.
+
+```powershell
+pwsh -NoProfile -File ./build/Build-WindowsPerl.ps1 -PerlVersion 5.42.3 -BuildRoot C:\citrus-build -Jobs 4 -WithWx
+pwsh -NoProfile -File ./build/Build-WindowsPerl.ps1 -PerlVersion 5.44.0 -BuildRoot C:\citrus-build -Jobs 4 -WithWx
+```
+
+The two commands share one set of build logic and use version-specific directories. `build/windows-x64.json` records the Perl versions, source URLs and SHA-256 digests, patch sets, toolchain, module sources and Citrus release number. The default Perl release is 5.44.0. The CI matrix is generated from the same profile. The script's transcript and `perl -V` go under the selected build's `logs` directory. By default the script builds the interpreter and native launcher templates. `-WithWx` adds the verified wxPerl and SQLite sources and GUI and database smoke checks.
+
+To rehearse an upgrade, add a new Perl entry with the exact tarball URL, digest and applicable patch sets. Use the same toolchain and module pins for the first attempt. Run the same command with the new version. Check the core test result, launcher link, Wx GUI timer, SQLite reopen and moved-tree checks. Interpreters in different release series get independent XS builds.
+
+## Run the historical binary check
+
+The historical smoke script downloads and verifies the original x64 release. It extracts the runtime, runs its relocator and checks that the resulting Perl and Wx match the archive. The GUI timer and SQLite test exercise both native bindings.
+
+```powershell
+pwsh -NoProfile -File ./build/Test-Citrus031.ps1 -Root C:\citrus031
+pwsh -NoProfile -File ./build/Test-Citrus031Packaging.ps1 -Root C:\citrus031
+```
+
+The second command exercises the recovered launcher and distribution APIs. It extracts the resulting application archive to a fresh recipient directory and compares the launcher's reported runtime with that directory.
+
+## Build records
+
+| Stage | Reference |
+| --- | --- |
+| Release 031 on native Windows Server 2022 | The archive digest, relocation, Perl 5.24.1, Wx 0.9929, wxWidgets 3.0.2, GUI timer and SQLite query passed. [Native smoke job](https://github.com/oodler577/Citrus-Perl-2/actions/runs/47952338713/job/147093369382) |
+| Release 031 under Wine | The matching archive passed relocation, GUI timer and SQLite on the DC VM with a fresh Wine prefix. The generated launcher was created through the historical API. The Wine application archive and recipient launch require further verification. |
+| Reconstructing the tagged toolchain | The exact compiler archive from SourceForge was verified at SHA-256 `d4a1e6918fd627db03df6b205bd55aa7c8a0e81b4d52578fcff95fcea0f6141f`. Current MSYS2 Perl reports `cygwin`. A staged-only adjustment gets the historical preparation script through patching and generates `buildperl.bat`. The source tag's original bootstrap refers to a missing copy of `Citrus.pm`. The staged build uses the copy already checked into `templates/citrus/lib`, whose contents match release 031's template after line-ending normalization. [First native attempt](https://github.com/oodler577/Citrus-Perl-2/actions/runs/47953105084/job/147096058439) · [Prepared historical source](https://github.com/oodler577/Citrus-Perl-2/actions/runs/47953648327/job/147097926450) |
+| Modern inputs | Both upstream Perl tarballs and the exact same MinGW-w64 UCRT 14.2.0 toolchain are pinned. Both use the two upstream fixes for CVE-2026-15534. Both patch sequences were applied to clean sources before the native builds started. [Profile](https://github.com/oodler577/Citrus-Perl-2/blob/modernize/perl-build-profiles/build/windows-x64.json) |
+| Modern Windows validation | [Windows CI runs](https://github.com/oodler577/Citrus-Perl-2/actions/workflows/windows-perl-build.yml?query=branch%3Amodernize%2Fperl-build-profiles) show the current interpreter, module and launcher compilation results. A full modern Citrus Utilities archive and Windows 10 and 11 desktop acceptance remain pending. |

@@ -19,3 +19,7 @@ Recovery records distinguish SVN data, the converted Git history, archive integr
 ## Future modernization entries
 
 For each change, record a date, commit, affected layer, previous and new component versions, the reason for the change, and build or runtime evidence. For modified upstream files, retain original notices and identify what changed and when in the file. Link the exact toolchain and input archives or hashes used for each result. Record results against the same smoke checks used for the historical runtime.
+
+## December 7, 2026
+
+Release 031 passed relocation, the wxPerl GUI timer and the SQLite query on Windows Server 2022. The first source-port branch introduces verified Perl 5.42.3 and 5.44.0 source profiles and a common native build. See [Windows modernization](Windows-Modernization) for commands, commits and build evidence.
