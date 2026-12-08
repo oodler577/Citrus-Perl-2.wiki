@@ -47,4 +47,6 @@ Linux’s historical README omits Wx::WebView and notes that some demo component
 3. In **Create Distribution**, give the derivative a distinct name and release number. An optional custom installation script runs after relocation. Use `distribution/` under the Perl tree to find the resulting archive.
 4. On another machine, extract the entire archive to its final path, relocate it and launch the application. Check that its resources and any saved data work there. If moving an individual Windows launcher on the same machine, keep the corresponding script and contents of `CPerlDepExec` beside it at the documented relative paths.
 
+The original x64 release lists `libwinpthread-1.dll` in its Windows launcher assembly. If a dependent launcher reports a missing DLL at startup, copy the matching file from that runtime's `bin` to `apps/CPerlDepExec` beside the launcher's other private DLLs. Then launch the application again. This workaround was verified under Wine. [Diagnosis](Windows-Modernization)
+
 [Create Executable help](https://svn.code.sf.net/p/citrusperl/code/trunk/perllib/citrus/auto/share/dist/Citrus/app/res/help/en/createexecutable.htm) · [Create Distribution help](https://svn.code.sf.net/p/citrusperl/code/trunk/perllib/citrus/auto/share/dist/Citrus/app/res/help/en/createdistribution.htm)
