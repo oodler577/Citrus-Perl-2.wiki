@@ -19,6 +19,8 @@ To rehearse an upgrade, add a new Perl entry with the exact tarball URL, digest 
 
 ## Package a modern Citrus application
 
+The Windows x64 runtime preview offers Perl 5.42.3 and 5.44.0. [Runtime preview downloads](https://github.com/oodler577/Citrus-Perl-2/releases/tag/v0.1.0-runtime-preview.1)
+
 The rebuilt Citrus launcher can start a wxPerl application from a private Citrus runtime. The companion application guide shows how to stage that tree and produce a portable ZIP or an Inno Setup installer. It also records the original Cava console's rejection of modern Perl during the compatibility test. [Modern Citrus application packaging](https://github.com/oodler577/Cava-Packager-2/wiki/Modern-Citrus-Application-Packaging)
 
 ## Run the historical binary check
