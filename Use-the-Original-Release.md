@@ -40,6 +40,10 @@ perl -MWx -e 'print "Wx $Wx::VERSION\n"'
 
 Linux’s historical README omits Wx::WebView and notes that some demo components depend on system runtime libraries. The old help’s package names describe systems of the time. Check the loader and the matching system library when a demo fails to start. The Mac build is Intel x64. [Release README](https://sourceforge.net/projects/citrusperl/files/Perl%205.24.1/) · [Installation help](https://svn.code.sf.net/p/citrusperl/code/trunk/perllib/citrus/auto/share/dist/Citrus/app/res/help/en/installingcitrusperl.htm)
 
+## Package an application with Cava
+
+Run the application in your selected Citrus shell, then configure the same Perl interpreter and application in Cava. Cava scans the application and builds the files intended for the recipient. The linked guide covers the recovered Windows installer, how to configure the historical project, and which steps have been verified. [Citrus Perl and Cava recovery guide](https://github.com/oodler577/Cava-Packager-2/wiki/Citrus-Perl-and-Cava)
+
 ## Ship a wxPerl application with its runtime
 
 1. Verify the Perl script under the relocated Citrus interpreter. Put modules and resources inside the runtime tree. The upstream documentation suggests `site/lib/auto/share/dist/APP` for resources and `Citrus::RootPath()` for resolving their location.

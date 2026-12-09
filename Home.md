@@ -7,6 +7,10 @@ Citrus-Perl-2 is an independent recovery of Citrus Perl, Mark Dootson’s deskto
 - [Recovery and update log](Recovery-and-Update-Log) records the upstream revisions, surviving downloads, verification results and how future changes will be documented.
 - [Windows modernization](Windows-Modernization) documents the version profiles, Windows build commands and validation results.
 
+## Packaging an application with Cava
+
+Citrus Perl supplied the Perl and wxPerl development environment. Mark Dootson's Cava Packager could take an application developed in that environment and assemble it with its runtime, native libraries, and resources for delivery. Start with the original Citrus release for the historical workflow. [Citrus Perl and Cava recovery guide](https://github.com/oodler577/Cava-Packager-2/wiki/Citrus-Perl-and-Cava)
+
 ## Repository branches
 
 - [`current` — modernization and releases](https://github.com/oodler577/Citrus-Perl-2/tree/current) is the default branch and the source for updated releases.
