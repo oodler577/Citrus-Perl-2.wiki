@@ -7,4 +7,10 @@ Citrus-Perl-2 is an independent recovery of Citrus Perl, Mark Dootson’s deskto
 - [Recovery and update log](Recovery-and-Update-Log) records the upstream revisions, surviving downloads, verification results and how future changes will be documented.
 - [Windows modernization](Windows-Modernization) documents the version profiles, Windows build commands and validation results.
 
+## Repository branches
+
+- [`current` — modernization and releases](https://github.com/oodler577/Citrus-Perl-2/tree/current) is the default branch and the source for updated releases.
+- [`main` — recovered Citrus Perl trunk](https://github.com/oodler577/Citrus-Perl-2/tree/main) holds the original source imported from Subversion. Start here to browse the recovered code.
+- [`archive/svn-root` — full Subversion history](https://github.com/oodler577/Citrus-Perl-2/tree/archive/svn-root) preserves the SVN repository root and all 32 revisions with changes, including the original tag creation records.
+
 [Primary upstream repository](https://sourceforge.net/p/citrusperl/code/HEAD/tree/) · [Original release downloads](https://sourceforge.net/projects/citrusperl/files/) · [Citrus-Perl-2 source](https://github.com/oodler577/Citrus-Perl-2)

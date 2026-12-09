@@ -12,6 +12,12 @@
 
 The Subversion repository UUID is `e656bf9f-f55f-420a-b611-6d64351ad0ac`. The complete dump covers r0–r32 and was loaded into a fresh SVN repository and verified. The dump SHA-256 is `f6969d52c669b543558d28a36803e156aef74f3b24294124142ff2a4a804cf68`. The dump retains SVN directory and copy metadata. In Git, `archive/svn-root` retains all 32 revisions with changes, including the initial directory layout and the creation of both tags. The trunk-based `main` branch carries the original source files. Git tags `PRE_VERSION_2001` and `v5.24.1.30` point to the imported SVN tag records.
 
+## Repository branches
+
+- [`current` — modernization and releases](https://github.com/oodler577/Citrus-Perl-2/tree/current) is the default branch and the source for updated releases.
+- [`main` — recovered Citrus Perl trunk](https://github.com/oodler577/Citrus-Perl-2/tree/main) holds the original source imported from Subversion. Start here to browse the recovered code.
+- [`archive/svn-root` — full Subversion history](https://github.com/oodler577/Citrus-Perl-2/tree/archive/svn-root) preserves the SVN repository root and all 32 revisions with changes, including the original tag creation records.
+
 ## Validation record
 
 Recovery records distinguish SVN data, the converted Git history, archive integrity, runtime observations and build results. A verified download establishes exactly which artifact was retrieved. The Windows smoke test should record relocation, `perl -V`, Wx load, demo launch, dependent launcher creation and execution from a distributed tree on a second machine. The tagged-source rebuild should record the compiler, environment, missing inputs and any difference from the released runtime.
