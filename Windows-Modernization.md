@@ -1,5 +1,7 @@
 # Windows modernization
 
+The Windows Utilities preview uses Wx 3.011 and wxWidgets 3.2.8 on Perl 5.42.3 and 5.44.0. [Utilities build and usage](Citrus-Utilities-on-Windows). The records below describe the first runtime preview and its build history.
+
 The Windows x64 port uses the historical release 031 as its reference. The work is on [modernize/perl-build-profiles](https://github.com/oodler577/Citrus-Perl-2/tree/modernize/perl-build-profiles). The branch builds Perl from upstream source with MinGW-w64 UCRT. It then builds the recovered Citrus launcher templates, wxPerl and SQLite against the newly installed interpreter.
 
 ## Build with a selected Perl

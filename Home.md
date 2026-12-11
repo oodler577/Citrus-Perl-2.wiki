@@ -5,6 +5,7 @@ Citrus-Perl-2 is an independent recovery of Citrus Perl, Mark Dootson’s deskto
 - [History and architecture](History-and-Architecture) describes the releases, source layout, runtime and build system.
 - [Use the original release](Use-the-Original-Release) covers downloading, relocating, opening the right Perl shell, launching a demo and creating an application distribution.
 - [Recovery and update log](Recovery-and-Update-Log) records the upstream revisions, surviving downloads, verification results and how future changes will be documented.
+- [Restored Citrus Utilities on Windows](Citrus-Utilities-on-Windows) covers the splash, runtime checks, custom ZIPs, and dependent EXEs.
 - [Windows modernization](Windows-Modernization) documents the version profiles, Windows build commands and validation results.
 
 ## Packaging an application with Cava
